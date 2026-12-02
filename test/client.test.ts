@@ -8,7 +8,7 @@ describe("NSApiClient", () => {
     const seen: URL[] = [];
 
     const client = new NSApiClient({
-      userAgent: "nsapi-ts-test/0.1 (https://github.com/Biri0/nsapi-ts)",
+      userAgent: "nsapi-ts-test/0.1 (https://github.com/rfmariano/nsapi-ts)",
       apiVersion: 12,
       fetchImpl: async (input) => {
         seen.push(new URL(String(input)));
@@ -34,7 +34,7 @@ describe("NSApiClient", () => {
     let calls = 0;
 
     const client = new NSApiClient({
-      userAgent: "nsapi-ts-test/0.1 (https://github.com/Biri0/nsapi-ts)",
+      userAgent: "nsapi-ts-test/0.1 (https://github.com/rfmariano/nsapi-ts)",
       maxRetries: 1,
       fetchImpl: async () => {
         calls += 1;
@@ -66,7 +66,7 @@ describe("NSApiClient", () => {
 
   test("captures auth headers from private requests", async () => {
     const client = new NSApiClient({
-      userAgent: "nsapi-ts-test/0.1 (https://github.com/Biri0/nsapi-ts)",
+      userAgent: "nsapi-ts-test/0.1 (https://github.com/rfmariano/nsapi-ts)",
       auth: { password: "hunter2" },
       fetchImpl: async (_input, init) => {
         const headers = new Headers(init?.headers);
@@ -89,7 +89,7 @@ describe("NSApiClient", () => {
 
   test("rejects private requests without auth", async () => {
     const client = new NSApiClient({
-      userAgent: "nsapi-ts-test/0.1 (https://github.com/Biri0/nsapi-ts)",
+      userAgent: "nsapi-ts-test/0.1 (https://github.com/rfmariano/nsapi-ts)",
       fetchImpl: async () => new Response("ok"),
     });
 
@@ -99,7 +99,7 @@ describe("NSApiClient", () => {
   test("verify API builds request", async () => {
     const seen: URL[] = [];
     const client = new NSApiClient({
-      userAgent: "nsapi-ts-test/0.1 (https://github.com/Biri0/nsapi-ts)",
+      userAgent: "nsapi-ts-test/0.1 (https://github.com/rfmariano/nsapi-ts)",
       fetchImpl: async (input) => {
         seen.push(new URL(String(input)));
         return new Response("1", { status: 200 });
@@ -124,7 +124,7 @@ describe("NSApiClient", () => {
 describe("NationStates facade", () => {
   test("proxies resource calls", async () => {
     const api = new NationStates({
-      userAgent: "nsapi-ts-test/0.1 (https://github.com/Biri0/nsapi-ts)",
+      userAgent: "nsapi-ts-test/0.1 (https://github.com/rfmariano/nsapi-ts)",
       fetchImpl: async () => new Response("<REGION><NAME>the_north_pacific</NAME></REGION>"),
     });
 
